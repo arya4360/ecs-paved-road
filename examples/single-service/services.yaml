@@ -1,0 +1,11 @@
+services:
+  - name: hello
+    image: public.ecr.aws/nginx/nginx:1.27
+    port: 80
+    parking:
+      enabled: true
+      timezone: Asia/Kolkata
+    tags:
+      owner: alice@example.com
+      team: payments
+      cost_center: cc-1001

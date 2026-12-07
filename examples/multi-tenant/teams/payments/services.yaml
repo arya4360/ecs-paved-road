@@ -1,0 +1,22 @@
+# Listener rule priorities 100-199 belong to payments (docs/decisions/0002).
+defaults:
+  tags:
+    team: payments
+    owner: payments-leads@example.com
+    cost_center: cc-1001
+  parking:
+    enabled: true
+    timezone: Asia/Kolkata
+
+services:
+  - name: checkout
+    image: public.ecr.aws/nginx/nginx:1.27
+    port: 80
+    size: medium
+    priority: 100
+
+  - name: refunds
+    image: public.ecr.aws/nginx/nginx:1.27
+    port: 80
+    priority: 110
+    spot: true

@@ -1,0 +1,44 @@
+# Copy to services.yaml and edit. One entry per service.
+# Everything under `defaults` applies to every service unless the service overrides it.
+
+defaults:
+  size: small                # small (0.25 vCPU/0.5 GB) | medium (0.5/1 GB) | large (1/2 GB)
+  desired_count: 1
+  log_retention_days: 30
+  health_check_path: /
+  parking:
+    enabled: false
+    timezone: Asia/Kolkata
+    stop: "cron(0 20 ? * MON-FRI *)"   # 20:00 weekdays
+    start: "cron(0 8 ? * MON-FRI *)"   # 08:00 weekdays
+  tags:
+    cost_center: cc-0000
+
+services:
+  - name: hello
+    image: public.ecr.aws/nginx/nginx:1.27
+    port: 80
+    parking:
+      enabled: true
+    tags:
+      owner: alice@example.com
+      team: payments
+
+  - name: orders-api
+    image: public.ecr.aws/docker/library/httpd:2.4
+    port: 80
+    size: medium
+    desired_count: 2
+    hostname: orders          # -> orders.<hosted_zone_name>
+    path_patterns: ["/*"]
+    priority: 110             # optional; see docs/decisions/0002
+    spot: true                # FARGATE_SPOT; refused in prod
+    environment:
+      LOG_LEVEL: info
+    parking:
+      enabled: true
+      stop: "cron(0 19 ? * MON-FRI *)"
+    tags:
+      owner: bob@example.com
+      team: payments
+      cost_center: cc-1001

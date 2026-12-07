@@ -1,0 +1,18 @@
+# Listener rule priorities 300-399 belong to growth.
+defaults:
+  tags:
+    team: growth
+    owner: growth-leads@example.com
+    cost_center: cc-3001
+
+services:
+  - name: landing
+    image: public.ecr.aws/nginx/nginx:1.27
+    port: 80
+    cpu_architecture: ARM64
+    priority: 300
+    parking:
+      enabled: true
+      timezone: Asia/Kolkata
+      stop: "cron(0 21 ? * * *)"
+      start: "cron(0 9 ? * MON-FRI *)"

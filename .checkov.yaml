@@ -1,0 +1,16 @@
+# Every skip is a deliberate trade-off for a small reference platform.
+# Revisit them before running this anywhere regulated.
+framework:
+  - terraform
+skip-check:
+  - CKV_AWS_65    # Container Insights is a variable (container_insights); off by default because it bills per task.
+  - CKV_AWS_378   # TLS terminates at the ALB; ALB -> task is HTTP inside the VPC, limited by security groups.
+  - CKV_AWS_297   # Scheduler payloads hold a cluster and service name only; a CMK adds cost, not protection.
+  - CKV_AWS_158   # Log groups use AWS-owned encryption; a CMK per log group is a v0.2 option.
+  - CKV_AWS_338   # Retention is a per-service choice (default 30 days), not a blanket year.
+  - CKV_AWS_91    # ALB access logs need a bucket + policy per region: v0.2.
+  - CKV2_AWS_28   # WAF is out of scope for v0.1; attach a web ACL to the ALB if you need one.
+  - CKV_AWS_150   # Deletion protection is a variable that defaults to true; only the examples turn it off.
+  - CKV_AWS_117   # The parker Lambda only calls the ECS API; a VPC would add NAT cost for nothing.
+  - CKV_AWS_116   # Scheduler retries twice and Lambda errors are visible in metrics; no DLQ.
+  - CKV_AWS_272   # Code signing is overkill for a 100-line function built from this repo.

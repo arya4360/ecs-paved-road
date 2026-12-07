@@ -1,0 +1,11 @@
+services_file      = "services.yaml"
+environment        = "dev"
+platform_name      = "paved-dev"
+hosted_zone_name   = "example.com"
+vpc_id             = "vpc-0123456789abcdef0"
+public_subnet_ids  = ["subnet-0aaaaaaaaaaaaaaa1", "subnet-0aaaaaaaaaaaaaaa2"]
+private_subnet_ids = ["subnet-0bbbbbbbbbbbbbbb1", "subnet-0bbbbbbbbbbbbbbb2"]
+
+budgets = {
+  payments = { limit_usd = 200, notify = ["payments-leads@example.com"] }
+}

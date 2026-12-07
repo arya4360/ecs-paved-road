@@ -1,0 +1,2 @@
+-r lambda/parker/requirements-dev.txt
+pyyaml>=6.0

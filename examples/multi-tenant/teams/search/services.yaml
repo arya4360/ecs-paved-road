@@ -1,0 +1,16 @@
+# Listener rule priorities 200-299 belong to search.
+defaults:
+  tags:
+    team: search
+    owner: search-leads@example.com
+    cost_center: cc-2001
+
+services:
+  # Not parked: other teams call it during their working hours.
+  - name: search-api
+    image: public.ecr.aws/nginx/nginx:1.27
+    port: 80
+    size: large
+    desired_count: 2
+    priority: 200
+    health_check_path: /

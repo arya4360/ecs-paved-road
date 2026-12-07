@@ -1,0 +1,12 @@
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+.build/
+terraform.tfvars
+services.yaml
+!examples/**/services.yaml
+.venv/
+__pycache__/
+.pytest_cache/
