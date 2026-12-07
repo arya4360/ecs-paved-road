@@ -33,6 +33,21 @@ jobs:
       - name: validate
         run: terraform -chdir=${{ matrix.dir }} validate
 
+  terraform-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: [., modules/service, modules/parking]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+      - run: terraform -chdir=${{ matrix.dir }} init -backend=false -input=false
+      - name: test (mocked AWS provider, plan only)
+        run: terraform -chdir=${{ matrix.dir }} test
+
   tflint:
     runs-on: ubuntu-latest
     steps:

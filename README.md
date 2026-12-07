@@ -6,10 +6,11 @@ A small, opinionated platform layer for teams that run containers on AWS ECS
 and want every service to come out the same way: routed, logged, least-privilege,
 tagged for cost, and cheap when nobody is using it.
 
-> Status: v0.1. The Terraform is checked by `fmt`, `validate`, tflint and
-> checkov in CI, and the Python by unit tests (moto). It has not been applied
-> to a live account from this repository; treat it as a reference you read
-> and adapt, not a module to pin blindly.
+> Status: v0.1. CI runs `terraform fmt`/`validate`, tflint, checkov,
+> `terraform test` (plan-only, mocked AWS provider: presets, naming, tag and
+> prod guards) and pytest (the parker Lambda against moto). It has not been
+> applied to a live account from this repository; treat it as a reference you
+> read and adapt, not a module to pin blindly.
 
 ## Architecture
 
@@ -148,6 +149,7 @@ modules/platform/          shared ALB, HTTPS listener, cluster; or look them up 
 modules/service/           everything per service
 modules/parking/           schedules + parker Lambda + least-privilege IAM
 lambda/parker/             the Lambda and its moto tests
+tests/                     terraform test (mocked provider) + Python tests
 scripts/cost_report.py     Cost Explorer by tag
 examples/single-service/   platform + one service in one state
 examples/multi-tenant/     platform state + three team states (payments, search, growth)
@@ -187,7 +189,7 @@ community modules' service submodule without changing the YAML interface.
 ## Development
 
 ```bash
-make check   # terraform fmt/validate on root + examples, tflint, checkov, pytest
+make check   # fmt/validate (root + examples), tflint, checkov, pytest, terraform test
 ```
 
 ## License

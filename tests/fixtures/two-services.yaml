@@ -1,0 +1,16 @@
+defaults:
+  tags:
+    team: payments
+    owner: payments-leads@example.com
+    cost_center: cc-1001
+
+services:
+  - name: hello
+    image: public.ecr.aws/nginx/nginx:1.27
+    port: 80
+    parking:
+      enabled: true
+  - name: orders
+    image: public.ecr.aws/nginx/nginx:1.27
+    port: 80
+    size: large

@@ -17,5 +17,6 @@ lint:
 
 test:
 	pytest
+	@for d in . modules/service modules/parking; do echo "== terraform test $$d"; terraform -chdir=$$d init -backend=false -input=false >/dev/null && terraform -chdir=$$d test || exit 1; done
 
 check: validate lint test

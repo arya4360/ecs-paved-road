@@ -71,7 +71,7 @@ resource "aws_iam_role_policy" "parker" {
 
 resource "aws_lambda_function" "parker" {
   function_name                  = local.function_name
-  description                    = "Parks/unparks non-prod ECS services on a schedule"
+  description                    = "Parks/unparks ${var.environment} ECS services on a schedule"
   role                           = aws_iam_role.parker.arn
   runtime                        = "python3.12"
   handler                        = "parker.handler"
